@@ -1,0 +1,968 @@
+.pageContainer {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  padding-bottom: 5rem;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+
+  @media (min-width: 768px) {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* Breadcrumbs */
+.breadcrumbNav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+
+  a {
+    color: #475569;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: #0f172a;
+      text-decoration: underline;
+    }
+  }
+
+  .breadcrumbSeparator {
+    color: #94a3b8;
+  }
+
+  .breadcrumbCurrent {
+    color: #0f172a;
+    font-weight: 600;
+  }
+}
+
+/* Fitment Banner */
+.fitmentBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  font-size: 0.9375rem;
+
+  &.matched {
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+  }
+
+  &.unmatched {
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+  }
+
+  &.neutral {
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+  }
+}
+
+.fitmentInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.fitmentBtnGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fitmentClearBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+.fitmentActionBtn {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.vehiclePickerDrawer {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-top: -1.25rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.vehiclePickerLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 0.75rem;
+}
+
+.vehiclePickerOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.vehiclePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  small {
+    color: #64748b;
+    font-weight: 500;
+  }
+
+  &:hover {
+    border-color: #f97316;
+    background: #fff7ed;
+  }
+
+  &.activeVehiclePill {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+
+    small {
+      color: #cbd5e1;
+    }
+  }
+}
+
+/* Two-column product grid */
+.productGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2.5rem;
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1.05fr 1fr;
+    padding: 2.5rem;
+    gap: 3rem;
+    align-items: start; // Crucial for sticky children in CSS Grid
+  }
+}
+
+/* Left: Gallery */
+.galleryColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  @media (min-width: 992px) {
+    position: sticky;
+    top: 7.25rem; // Safely clears the 90px sticky header with generous breathing room
+    align-self: start;
+    z-index: 10;
+  }
+}
+
+.mainImageFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1; // Square aspect ratio ensures entire circular & complex parts fit
+  max-height: 520px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem; // Padding keeps edges from clipping the part
+
+  img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; // Complete part is visible without cropping
+    object-position: center;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &.zoomed img {
+    transform: scale(1.5);
+    cursor: zoom-out;
+  }
+
+  &:not(.zoomed) img {
+    cursor: zoom-in;
+  }
+}
+
+.imageOverlayBadge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.thumbnailRow {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.thumbBtn {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  padding: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &:hover {
+    border-color: #cbd5e1;
+  }
+
+  &.activeThumb {
+    border-color: #f97316;
+    box-shadow: 0 0 0 1px #f97316;
+  }
+}
+
+.certBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.certItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #475569;
+  font-weight: 500;
+
+  svg {
+    color: #0284c7;
+    flex-shrink: 0;
+  }
+}
+
+/* Right: Buy Box Column */
+.buyBoxColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.headerMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.brandEyebrow {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f97316;
+}
+
+.categoryTag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+
+.productTitle {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+  margin: 0 0 1rem 0;
+
+  @media (min-width: 768px) {
+    font-size: 1.875rem;
+  }
+}
+
+.skuStockRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.copySkuBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #64748b;
+  font-size: 0.8125rem;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #0f172a;
+  }
+}
+
+.stockQtyText {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.buyBoxDescription {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0 0 1.25rem 0;
+}
+
+.supersedesNote {
+  font-size: 0.8125rem;
+  color: #64748b;
+  background: #f8fafc;
+  padding: 0.4rem 0.75rem;
+  border-left: 3px solid #3b82f6;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 1.5rem;
+}
+
+/* Pricing Section */
+.priceSection {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.mainPriceDisplay {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.currentPrice {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.priceUnit {
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.listPriceStrike {
+  font-size: 1rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.tierSavingsPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+}
+
+/* Volume Pricing Tier Matrix */
+.volumeMatrix {
+  margin-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+}
+
+.volumeMatrixTitle {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #334155;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.volumeTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+
+  th {
+    text-align: left;
+    color: #64748b;
+    font-weight: 600;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid #cbd5e1;
+  }
+
+  td {
+    padding: 0.45rem 0.5rem;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  tr.volumeRowClickable {
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+
+    &:hover:not(.activeBreak) {
+      background-color: #f1f5f9;
+    }
+  }
+
+  tr.activeBreak {
+    background-color: #ffedd5;
+
+    td {
+      font-weight: 700;
+      color: #9a3412;
+    }
+  }
+}
+
+/* Purchasing Actions */
+.purchaseSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.qtyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.qtyLabelGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.qtyLabel {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.moqNotice {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.subtotalBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: #f1f5f9;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+
+  .subtotalLabel {
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .subtotalCoreHint {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 0.15rem;
+  }
+
+  .subtotalValue {
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 1.125rem;
+  }
+}
+
+.buttonGroup {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+
+  @media (min-width: 520px) {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.addToCartBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #f97316;
+  color: #ffffff;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.875rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(249, 115, 22, 0.2);
+
+  &:hover {
+    background-color: #ea580c;
+    box-shadow: 0 4px 8px rgba(249, 115, 22, 0.3);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &.addedSuccess {
+    background-color: #10b981;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+  }
+}
+
+.quoteOrderBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  padding: 0.875rem 1.25rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #0f172a;
+    background-color: #f8fafc;
+  }
+}
+
+/* Shipping & Logistics Highlights */
+.logisticsCard {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.logisticsItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: #475569;
+
+  svg {
+    color: #f97316;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  strong {
+    color: #0f172a;
+    font-weight: 600;
+  }
+}
+
+/* Below the Fold: Tabs Section */
+.technicalTabsSection {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  margin-bottom: 3rem;
+
+  @media (min-width: 768px) {
+    padding: 2rem;
+  }
+}
+
+.specsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+
+  tr {
+    border-bottom: 1px solid #f1f5f9;
+
+    &:nth-child(even) {
+      background-color: #f8fafc;
+    }
+  }
+
+  th {
+    text-align: left;
+    width: 35%;
+    padding: 0.875rem 1rem;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  td {
+    padding: 0.875rem 1rem;
+    color: #0f172a;
+    font-weight: 500;
+  }
+}
+
+.fitmentGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.fitmentCard {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  &.activeFitmentCard {
+    background: #ecfdf5;
+    border-color: #34d399;
+    box-shadow: 0 0 0 1px #34d399;
+  }
+
+  .fitmentVehicleName {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.9375rem;
+  }
+
+  .fitmentSubtext {
+    font-size: 0.8125rem;
+    color: #64748b;
+  }
+
+  .fitmentStatusTag {
+    margin-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #059669;
+  }
+}
+
+.crossrefTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+
+  th {
+    background: #f1f5f9;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 700;
+    color: #334155;
+    border-bottom: 2px solid #cbd5e1;
+  }
+
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+  }
+
+  .codeCell {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700;
+    color: #0284c7;
+  }
+}
+
+.warrantyPolicy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: #334155;
+  line-height: 1.6;
+
+  h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.125rem;
+    color: #0f172a;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.9375rem;
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+/* Related Products Section */
+.relatedSection {
+  margin-top: 3rem;
+}
+
+.relatedHeading {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 1.5rem;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.relatedCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+  }
+}
+
+.relatedImgWrapper {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+
+  img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+.relatedBrand {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #f97316;
+  margin-bottom: 0.25rem;
+}
+
+.relatedName {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.relatedPriceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* Loading and Not Found States */
+.stateContainer {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.notFoundTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+.notFoundText {
+  color: #64748b;
+  margin-bottom: 1.5rem;
+  max-width: 480px;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #1e293b;
+  }
+}

@@ -1,0 +1,96 @@
+.headerContainer {
+  max-width: 760px;
+  margin: 0 auto 3rem auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    margin-bottom: 2rem;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel-600);
+  margin-bottom: 0.75rem;
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--orange-500);
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 3.25rem;
+  line-height: 1.05;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--navy-900);
+  margin: 0 0 1rem 0;
+
+  @media (max-width: 1024px) {
+    font-size: 2.75rem;
+  }
+
+  @media (max-width: 640px) {
+    font-size: 2.125rem;
+  }
+}
+
+/* Signature brand rule under every section title */
+.bayLineMotif {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+  width: 100%;
+}
+
+.solidLine {
+  width: 48px;
+  height: 3px;
+  background-color: var(--orange-500);
+  border-radius: 2px;
+}
+
+.accentDash {
+  width: 10px;
+  height: 3px;
+  background-color: var(--orange-500);
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+.hairline {
+  width: 64px;
+  height: 1px;
+  background-color: var(--border);
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--steel-600);
+  margin: 0;
+  max-width: 680px;
+
+  @media (max-width: 640px) {
+    font-size: 0.95rem;
+  }
+}

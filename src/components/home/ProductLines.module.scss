@@ -1,0 +1,235 @@
+.productLinesSection {
+  width: 100%;
+  padding: var(--section-y) 0;
+  background-color: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+
+  @media (max-width: 768px) {
+    padding: 0 16px;
+  }
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gradeCard {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    border-color: var(--navy-900);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+
+    .imageBanner img {
+      transform: scale(1.05);
+    }
+  }
+
+  &.proCard {
+    border: 2px solid var(--navy-900);
+    box-shadow: 0 6px 20px rgba(11, 37, 69, 0.09);
+  }
+}
+
+.imageBanner {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 190px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--navy-900);
+  border-bottom: 1px solid var(--border);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .imageGradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(11, 37, 69, 0.15) 0%,
+      rgba(11, 37, 69, 0.6) 100%
+    );
+    pointer-events: none;
+  }
+}
+
+.gradeBadgeTag {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  background-color: rgba(11, 37, 69, 0.88);
+  backdrop-filter: blur(4px);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 2;
+}
+
+.proBadge {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background-color: var(--orange-500);
+  color: var(--navy-900);
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.cardBody {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--surface);
+}
+
+.gradeName {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--navy-900);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.bestForLine {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--steel-600);
+  margin: 0;
+}
+
+.priceCallout {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.fromLabel {
+  font-size: 0.8125rem;
+  color: var(--steel-600);
+}
+
+.priceValue {
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.accountTierTag {
+  font-size: 0.6875rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* 4-row specs list */
+.specsList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.specRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.specIconWrapper {
+  color: var(--navy-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.specContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.specLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--steel-600);
+}
+
+.specValue {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--navy-900);
+}
+
+.cardFooter {
+  margin-top: auto;
+}
+
+.footnote {
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--steel-600);
+  margin-top: 32px;
+}

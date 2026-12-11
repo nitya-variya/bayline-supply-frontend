@@ -1,0 +1,202 @@
+/* =============================================================
+   Wholesale Shopping Closing CTA
+   Clean, commerce-focused call to action for wholesale buyers
+============================================================= */
+
+.closingCtaSection {
+  width: 100%;
+  position: relative;
+  background: linear-gradient(
+      180deg,
+      rgba(11, 37, 69, 0.92) 0%,
+      rgba(11, 37, 69, 0.97) 100%
+    ),
+    url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80")
+      center / cover no-repeat;
+  color: var(--white);
+  padding: 6rem 0;
+  border-top: 1px solid var(--navy-700);
+
+  @media (max-width: 900px) {
+    padding: 4rem 0;
+  }
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: center;
+
+  @media (max-width: 768px) {
+    padding: 0 1.25rem;
+  }
+}
+
+.ctaCard {
+  max-width: 780px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange-500);
+  margin-bottom: 0.75rem;
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--orange-500);
+  flex-shrink: 0;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: 3.25rem;
+  line-height: 1.05;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  margin: 0 0 1rem 0;
+
+  @media (max-width: 1024px) {
+    font-size: 2.75rem;
+  }
+
+  @media (max-width: 640px) {
+    font-size: 2.125rem;
+  }
+}
+
+.bayLineMotif {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+  width: 100%;
+}
+
+.solidLine {
+  width: 48px;
+  height: 3px;
+  background-color: var(--orange-500);
+  border-radius: 2px;
+}
+
+.accentDash {
+  width: 10px;
+  height: 3px;
+  background-color: var(--orange-500);
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+.hairline {
+  width: 64px;
+  height: 1px;
+  background-color: rgba(213, 219, 225, 0.25);
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #d5dbe1;
+  margin: 0 0 2.25rem 0;
+  max-width: 620px;
+
+  @media (max-width: 640px) {
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+  }
+}
+
+.buttonRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  @media (max-width: 540px) {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 28px;
+  border-radius: var(--radius);
+  background-color: var(--orange-500);
+  color: var(--white);
+  border: 1px solid var(--orange-500);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--orange-600);
+    border-color: var(--orange-600);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: var(--radius);
+  background-color: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--white);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}

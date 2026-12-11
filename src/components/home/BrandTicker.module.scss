@@ -1,0 +1,101 @@
+.brandSection {
+  width: 100%;
+  background-color: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 3.5rem 0;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+
+  @media (max-width: 768px) {
+    padding: 0 1.25rem;
+  }
+}
+
+.header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--orange-500, #f97316);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.subtext {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--steel-600, #64748b);
+  margin: 0;
+}
+
+.brandGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 540px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brandCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 6px);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--navy-800, #0a192f);
+    background: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+}
+
+.brandName {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--navy-900, #0a192f);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.brandCategory {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--steel-600, #64748b);
+  margin-bottom: 0.75rem;
+}
+
+.brandTag {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--navy-900, #0a192f);
+  background: rgba(10, 25, 47, 0.06);
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}

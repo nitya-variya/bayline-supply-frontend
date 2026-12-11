@@ -1,0 +1,70 @@
+.priceTagWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-body);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mainPrice {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.struckListPrice {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--steel-600);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.tierBadge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--success);
+  background-color: rgba(30, 127, 79, 0.08);
+  padding: 1px 6px;
+  border-radius: var(--radius);
+  letter-spacing: 0.02em;
+}
+
+.guestPromptBtn {
+  font-size: 0.75rem;
+  color: var(--steel-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.3;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--navy-900);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+    border-radius: var(--radius);
+  }
+}
+
+.quoteOnlyText {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.3;
+}

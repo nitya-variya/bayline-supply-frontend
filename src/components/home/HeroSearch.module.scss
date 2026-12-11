@@ -1,0 +1,548 @@
+/* =============================================================
+   HeroSearch — Full-screen split hero with integrated search
+   Left: headline copy   Right: tabbed search card
+   ============================================================= */
+
+.hero {
+  position: relative;
+  width: 100%;
+  /* Tall enough to be the whole first screen */
+  min-height: clamp(560px, 88vh, 740px);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+
+/* ── Background ──────────────────────────────────────────────── */
+.bgLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+/* Deep gradient: very dark on the right half so the white card
+   has a legible backdrop, lighter on the far left so the photo
+   still shows behind the copy */
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(6, 17, 34, 0.80) 0%,
+    rgba(6, 17, 34, 0.74) 38%,
+    rgba(6, 17, 34, 0.86) 60%,
+    rgba(6, 17, 34, 0.94) 100%
+  );
+}
+
+/* ── Layout inner ────────────────────────────────────────────── */
+.inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 3.5rem;
+  align-items: center;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr 420px;
+    gap: 2.5rem;
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    padding: 3rem 1.5rem 2.5rem;
+    gap: 2rem;
+    align-items: start;
+  }
+}
+
+/* ── Left copy ───────────────────────────────────────────────── */
+.copy {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f6a17a;
+  margin: 0 0 1rem;
+  display: inline-block;
+  padding-bottom: 0.6rem;
+}
+
+.headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4.2vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.93;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 1.5rem;
+
+  span {
+    display: block;
+  }
+
+  /* "on time." line gets the orange accent */
+  .accentLine {
+    color: #ff6b1a;
+  }
+}
+
+.sub {
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: #94aec6;
+  max-width: 46ch;
+  margin: 0 0 1.75rem;
+}
+
+/* Three small trust pills under the sub-copy */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  letter-spacing: 0.01em;
+}
+
+.pillDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ff6b1a;
+  flex-shrink: 0;
+}
+
+/* ── Right search panel ──────────────────────────────────────── */
+.searchPanel {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 860px) {
+    /* On mobile, card stays but loses some shadow drama */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* ── Tabs ────────────────────────────────────────────────────── */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.9rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  letter-spacing: 0.01em;
+  position: relative;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: #0b2545;
+    background: #eef3f9;
+  }
+
+  &.tabActive {
+    color: #0b2545;
+    background: #ffffff;
+    font-weight: 800;
+
+    /* Orange underline indicator */
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -1.5px;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: #ff6b1a;
+      border-radius: 2px 2px 0 0;
+    }
+  }
+}
+
+/* ── Panel body ──────────────────────────────────────────────── */
+.panelBody {
+  padding: 1.5rem 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+/* Labels */
+.fieldLabel {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 0.3rem;
+}
+
+/* Select wrapper — custom chevron */
+.selectWrapper {
+  position: relative;
+}
+
+.selectField {
+  width: 100%;
+  height: 44px;
+  appearance: none;
+  background: #f8fafc;
+  border: 1.5px solid #dde3ea;
+  border-radius: 6px;
+  padding: 0 2.25rem 0 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0b2545;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    border-color: #0b2545;
+    background: #ffffff;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #0b2545;
+    background: #ffffff;
+  }
+
+  &:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+  }
+}
+
+.selectChevron {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  pointer-events: none;
+}
+
+/* Text input row (category + input + button) */
+.inputRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.9rem;
+  color: #94a3b8;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.textInput {
+  width: 100%;
+  height: 44px;
+  background: #f8fafc;
+  border: 1.5px solid #dde3ea;
+  border-radius: 6px;
+  padding: 0 0.9rem 0 2.5rem;
+  font-size: 0.875rem;
+  color: #0b2545;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #0b2545;
+    background: #ffffff;
+  }
+
+  &.inputError {
+    border-color: #dc2626;
+  }
+}
+
+/* VIN input — monospace */
+.vinInput {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vinError {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #dc2626;
+  margin: 0;
+}
+
+/* Submit button */
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 44px;
+  padding: 0 1.25rem;
+  background: #ff6b1a;
+  color: #0b2545;
+  font-size: 0.875rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+  flex-shrink: 0;
+
+  &:hover:not(:disabled) {
+    background: #f26010;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    background: #f1b48a;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+/* Full-width submit (vehicle tab) */
+.submitBtnFull {
+  width: 100%;
+  height: 46px;
+  font-size: 0.9375rem;
+}
+
+/* Quick-search chips */
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.quickLinksLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.quickChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  background: #f1f5f9;
+  border: 1px solid #dde3ea;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+
+  &:hover {
+    background: #fff4ec;
+    border-color: #fcd9bc;
+    color: #c2440c;
+  }
+}
+
+/* YMM three-column grid */
+.ymmGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.ymmField {
+  display: flex;
+  flex-direction: column;
+}
+
+/* VIN block */
+.vinBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Sub-toggle (YMM vs VIN) */
+.subToggle {
+  display: inline-flex;
+  background: #f1f5f9;
+  border: 1px solid #dde3ea;
+  border-radius: 6px;
+  padding: 3px;
+  gap: 2px;
+  margin-bottom: 0.25rem;
+}
+
+.subToggleBtn {
+  flex: 1;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+
+  &:hover {
+    color: #0b2545;
+  }
+
+  &.subToggleActive {
+    background: #0b2545;
+    color: #ffffff;
+  }
+}
+
+/* ── Panel footer ────────────────────────────────────────────── */
+.panelFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  gap: 1rem;
+}
+
+.browseAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  text-decoration: none;
+  transition: color 0.12s ease, gap 0.12s ease;
+
+  &:hover {
+    color: #ff6b1a;
+    gap: 0.5rem;
+  }
+}
+
+/* ── Mobile adjustments ──────────────────────────────────────── */
+@media (max-width: 860px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: 2rem;
+  }
+
+  .copy {
+    /* Copy stays above card on mobile */
+    padding-top: 2rem;
+  }
+
+  .headline {
+    font-size: clamp(2rem, 8vw, 2.75rem);
+  }
+
+  .sub {
+    display: none; /* Hide on small screens to keep things tight */
+  }
+
+  .pills {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .ymmGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .inner {
+    padding: 2rem 1.25rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submitBtn,
+  .tab,
+  .quickChip,
+  .browseAll {
+    transition: none;
+  }
+}

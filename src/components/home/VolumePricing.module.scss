@@ -1,0 +1,534 @@
+/* =============================================================
+   Instant B2B Contract Pricing Section
+   Clean, sophisticated 2-column layout with focused pricing comparison
+============================================================= */
+
+.contractPricingSection {
+  width: 100%;
+  padding: 5rem 0;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-body);
+  color: var(--navy-900);
+
+  @media (max-width: 900px) {
+    padding: 3.5rem 0;
+  }
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+
+  @media (max-width: 768px) {
+    padding: 0 1.25rem;
+  }
+}
+
+.twoColumnGrid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 64px;
+  align-items: center;
+
+  @media (max-width: 1080px) {
+    gap: 40px;
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* -------------------------------------------------------------
+   Left Column: Content & Benefits
+------------------------------------------------------------- */
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel-600);
+  margin-bottom: 0.75rem;
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--orange-500);
+  flex-shrink: 0;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: 3.25rem;
+  line-height: 1.05;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--navy-900);
+  margin: 0 0 1rem 0;
+
+  @media (max-width: 1024px) {
+    font-size: 2.75rem;
+  }
+
+  @media (max-width: 640px) {
+    font-size: 2.125rem;
+  }
+}
+
+/* Signature brand rule under title */
+.bayLineMotif {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.solidLine {
+  width: 48px;
+  height: 3px;
+  background-color: var(--orange-500);
+  border-radius: 2px;
+}
+
+.accentDash {
+  width: 10px;
+  height: 3px;
+  background-color: var(--orange-500);
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+.hairline {
+  width: 64px;
+  height: 1px;
+  background-color: var(--border);
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--steel-600);
+  margin: 0 0 2rem 0;
+  max-width: 580px;
+
+  @media (max-width: 640px) {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Benefits list with subtle separators */
+.benefitsList {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2.25rem;
+}
+
+.benefitItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--navy-900);
+
+  &:first-child {
+    border-top: 1px solid var(--border);
+  }
+}
+
+.benefitIndex {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--orange-500);
+  background-color: rgba(255, 107, 26, 0.08);
+  padding: 2px 7px;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.benefitText {
+  flex: 1;
+}
+
+/* Restrained CTA Link */
+.ctaWrapper {
+  display: flex;
+  align-items: center;
+}
+
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  .arrow {
+    display: inline-block;
+    transition: transform 0.15s ease;
+  }
+
+  &:hover {
+    color: var(--orange-500);
+
+    .arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 4px;
+    border-radius: var(--radius);
+  }
+}
+
+/* -------------------------------------------------------------
+   Right Column: Pricing Comparison Panel
+------------------------------------------------------------- */
+.rightColumn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.pricingPanel {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(11, 37, 69, 0.04);
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 600px) {
+    padding: 18px;
+  }
+}
+
+/* Product header inside panel */
+.panelProductHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.productThumbnail {
+  width: 52px;
+  height: 52px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.productMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.productSku {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--steel-600);
+  line-height: 1.2;
+}
+
+.productName {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--navy-900);
+  margin: 2px 0 0 0;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.productFitment {
+  font-size: 0.75rem;
+  color: var(--steel-600);
+  margin-top: 2px;
+}
+
+/* Active Price Highlight Banner */
+.activePriceBanner {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.activePriceLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.activeAccountLabel {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy-900);
+}
+
+.discountBadge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--success);
+  background-color: rgba(30, 127, 79, 0.1);
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  letter-spacing: 0.02em;
+}
+
+.listBadge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--steel-600);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  padding: 1px 7px;
+  border-radius: var(--radius);
+  letter-spacing: 0.02em;
+}
+
+.activePriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.activePrice {
+  font-family: var(--font-body);
+  font-size: 2.125rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.activePriceUnit {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--steel-600);
+}
+
+.activePriceStruck {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--steel-600);
+  text-decoration: line-through;
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.activeDiscountExplanation {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--steel-600);
+  margin: 0;
+}
+
+/* Account Options (Radio Group) */
+.tierOptionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tierOptionBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: left;
+  min-height: 52px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--navy-900);
+    background-color: var(--surface);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: -1px;
+  }
+
+  &.tierOptionSelected {
+    border-color: var(--orange-500);
+    background-color: #fffaf7;
+    box-shadow: 0 0 0 1px var(--orange-500);
+
+    .tierRadioIndicator {
+      border-color: var(--orange-500);
+    }
+
+    .radioInnerDot {
+      background-color: var(--orange-500);
+    }
+
+    .tierPriceVal {
+      color: var(--navy-900);
+    }
+  }
+}
+
+.tierRadioIndicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease;
+}
+
+.radioInnerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.tierInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tierNameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tierName {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.tierDiscountTag {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--success);
+  background-color: rgba(30, 127, 79, 0.08);
+  padding: 1px 6px;
+  border-radius: var(--radius);
+  letter-spacing: 0.02em;
+}
+
+.tierBaseTag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--steel-600);
+  background-color: var(--surface);
+  padding: 1px 6px;
+  border-radius: var(--radius);
+}
+
+.tierSubtext {
+  font-size: 0.75rem;
+  color: var(--steel-600);
+}
+
+.tierPriceCol {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.tierPriceVal {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  font-variant-numeric: tabular-nums;
+  display: block;
+  line-height: 1.2;
+}
+
+.tierPriceUnit {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--steel-600);
+  display: block;
+}
+
+/* Panel Footer Disclaimer */
+.panelFooter {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  text-align: center;
+}
+
+.disclaimerNote {
+  font-size: 0.75rem;
+  color: var(--steel-600);
+  margin: 0;
+  line-height: 1.3;
+}

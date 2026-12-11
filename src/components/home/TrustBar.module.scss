@@ -1,0 +1,126 @@
+.trustBarSection {
+  width: 100%;
+  background-color: var(--white);
+  border-bottom: 1px solid #dde3ea;
+  position: relative;
+  z-index: 10;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+
+  @media (max-width: 768px) {
+    padding: 0 1.5rem;
+  }
+}
+
+.rail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  /* More vertical breathing room than before (was 1.35rem) */
+  padding: 1.75rem 2rem;
+  border-right: 1px solid #dde3ea;
+  transition: background-color 0.18s ease;
+
+  &:first-child {
+    padding-left: 0;
+  }
+
+  &:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  &:hover {
+    .iconTile {
+      background-color: #0b2545;
+      border-color: #0b2545;
+      color: #ff6b1a;
+    }
+  }
+
+  @media (max-width: 960px) {
+    padding: 1.5rem 1.5rem;
+    border-bottom: 1px solid #dde3ea;
+
+    &:nth-child(odd) {
+      padding-left: 0;
+    }
+
+    &:nth-child(2n) {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    &:nth-last-child(-n + 2) {
+      border-bottom: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    padding: 1.25rem 0;
+    border-right: none;
+    border-bottom: 1px solid #dde3ea;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+/* Icon tile — slightly larger and more intentional than before */
+.iconTile {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background-color: #fff4ec;
+  border: 1.5px solid #fcd9bc;
+  color: #e8560d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0b2545;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.015em;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #64748b;
+  margin: 0;
+}

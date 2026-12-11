@@ -1,0 +1,34 @@
+.stockChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.inStock {
+  color: var(--success);
+
+  .icon {
+    color: var(--success);
+  }
+}
+
+.ships2Days {
+  color: var(--warning);
+
+  .icon {
+    color: var(--warning);
+  }
+}
+
+.quoteOnly {
+  color: var(--steel-600);
+
+  .icon {
+    color: var(--steel-600);
+  }
+}

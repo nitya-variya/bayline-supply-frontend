@@ -1,0 +1,59 @@
+.roiSection { width: 100%; padding: 6rem 0; background: #f7f9fc; border-block: 1px solid #d9e2ec; color: #11243b; font-family: var(--font-body); }
+.sectionContainer { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+.headerContent { max-width: 690px; margin-bottom: 3rem; }
+.eyebrow { margin: 0 0 .75rem; color: #b84416; font-size: .75rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.heading { margin: 0 0 1rem; color: #11243b; font-family: var(--font-heading); font-size: clamp(2.25rem, 4vw, 3.5rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; }
+.description { max-width: 620px; margin: 0; color: #52667d; font-size: 1rem; line-height: 1.6; }
+.calculatorGrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1.5rem; align-items: stretch; }
+.controlsCard, .resultsCard { border-radius: 10px; padding: 2.25rem; }
+.controlsCard { display: flex; flex-direction: column; gap: 2rem; background: #fff; border: 1px solid #d9e2ec; box-shadow: 0 12px 28px rgba(25, 52, 84, .06); }
+.controlGroup { display: flex; flex-direction: column; gap: .875rem; }
+.controlHeader { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+.controlLabel { display: flex; align-items: center; gap: .5rem; color: #52667d; font-size: .75rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+.controlLabel svg { color: #b84416; }
+.controlValueBadge { color: #11243b; font-family: var(--font-heading); font-size: 1.3rem; font-weight: 750; }
+.controlValueBadge span { margin-left: .25rem; color: #b84416; font-size: .875rem; font-weight: 650; }
+.rangeSlider { width: 100%; height: 6px; appearance: none; border-radius: 99px; background: #d9e2ec; cursor: pointer; }
+.rangeSlider::-webkit-slider-thumb { width: 18px; height: 18px; appearance: none; border: 3px solid #fff; border-radius: 50%; background: #b84416; box-shadow: 0 2px 7px rgba(25, 52, 84, .2); }
+.rangeSlider::-moz-range-thumb { width: 14px; height: 14px; border: 3px solid #fff; border-radius: 50%; background: #b84416; box-shadow: 0 2px 7px rgba(25, 52, 84, .2); }
+.presetsRow { display: flex; flex-wrap: wrap; gap: .5rem; }
+.presetChip { padding: .36rem .68rem; border: 1px solid #cbd7e4; border-radius: 6px; background: #fff; color: #52667d; cursor: pointer; font-size: .75rem; font-weight: 650; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+.presetChip:hover { border-color: #8093a8; background: #f7f9fc; color: #11243b; }
+.presetChip:active { transform: translateY(1px); }
+.presetChip.activePreset { border-color: #11243b; background: #11243b; color: #fff; }
+.tierSelectorGroup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.tierSelectBtn { display: flex; flex-direction: column; gap: .3rem; padding: 1rem; border: 1px solid #cbd7e4; border-radius: 8px; background: #fff; color: inherit; cursor: pointer; text-align: left; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+.tierSelectBtn:hover { border-color: #8093a8; background: #f7f9fc; }
+.tierSelectBtn.activeTier { border-color: #b84416; background: #fff7f3; box-shadow: inset 3px 0 #b84416; }
+.tierSelectBtn:focus-visible, .presetChip:focus-visible, .primaryApplyBtn:focus-visible, .secondaryPortalLink:focus-visible { outline: 3px solid rgba(184, 68, 22, .28); outline-offset: 3px; }
+.tierBtnHeader { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.tierBtnName { color: #11243b; font-size: .9rem; font-weight: 750; }
+.tierBtnRate { padding: .14rem .4rem; border-radius: 4px; background: #fce9df; color: #a33b13; font-size: .68rem; font-weight: 800; white-space: nowrap; }
+.tierBtnDesc { color: #66798e; font-size: .74rem; line-height: 1.45; }
+.resultsCard { display: flex; flex-direction: column; justify-content: space-between; background: #11243b; border: 1px solid #11243b; box-shadow: 0 12px 28px rgba(25, 52, 84, .14); color: #fff; }
+.resultsHeader { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,.16); }
+.resultsEyebrow { display: inline-flex; align-items: center; gap: .4rem; color: #f79363; font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.resultsContext { color: #b8c8d9; font-size: .75rem; font-weight: 650; text-align: right; }
+.heroSavingsBlock { margin-bottom: 2rem; }
+.savingsLabel { margin-bottom: .45rem; color: #b8c8d9; font-size: .75rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+.savingsBigNumber { display: flex; align-items: baseline; gap: .45rem; color: #fff; font-family: var(--font-heading); font-size: clamp(2.75rem, 4.2vw, 4rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+.perYear { color: #b8c8d9; font-family: var(--font-body); font-size: .9rem; font-weight: 600; letter-spacing: 0; }
+.savingsSubtext { display: flex; align-items: center; gap: .4rem; margin-top: .7rem; color: #a6dabb; font-size: .85rem; font-weight: 600; }
+.metricsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.metricItem { display: flex; flex-direction: column; gap: .3rem; padding-top: .875rem; border-top: 1px solid rgba(255,255,255,.22); }
+.metricIconRow { display: flex; align-items: center; gap: .45rem; color: #f79363; font-size: .69rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.metricValue { color: #fff; font-family: var(--font-heading); font-size: 1.4rem; font-weight: 750; }
+.metricNote { color: #b8c8d9; font-size: .74rem; line-height: 1.45; }
+.comparisonBarSection { margin-bottom: 2rem; padding: 1rem 0; border-block: 1px solid rgba(255,255,255,.16); }
+.comparisonRow { display: flex; justify-content: space-between; gap: 1rem; color: #b8c8d9; font-size: .82rem; line-height: 1.8; }
+.comparisonRow strong { color: #fff; white-space: nowrap; }
+.contractLabel { color: #a6dabb !important; }
+.ctaRow { display: flex; flex-direction: column; gap: .85rem; }
+.primaryApplyBtn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .9rem 1.25rem; border-radius: 6px; background: #f27c43; color: #11243b; font-size: .9rem; font-weight: 800; text-decoration: none; transition: background .15s ease, transform .15s ease; }
+.primaryApplyBtn:hover { background: #ff9561; transform: translateY(-1px); }
+.primaryApplyBtn:active { transform: translateY(1px); }
+.secondaryPortalLink { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; color: #d6e0ea; font-size: .78rem; font-weight: 600; text-align: center; text-decoration: none; }
+.secondaryPortalLink:hover { color: #f79363; text-decoration: underline; }
+@media (max-width: 1024px) { .calculatorGrid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .roiSection { padding: 4rem 0; } .sectionContainer { padding: 0 1.25rem; } .headerContent { margin-bottom: 2.25rem; } }
+@media (max-width: 640px) { .controlsCard, .resultsCard { padding: 1.5rem; } .tierSelectorGroup, .metricsGrid { grid-template-columns: 1fr; } .resultsHeader { align-items: flex-start; flex-direction: column; gap: .45rem; } .resultsContext { text-align: left; } .comparisonRow { align-items: baseline; } }

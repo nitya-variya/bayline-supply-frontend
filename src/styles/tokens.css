@@ -1,0 +1,46 @@
+/* Bayline Supply Design System Tokens */
+:root {
+  /* Brand Color Palette */
+  --navy-900: #0b2545;
+  --navy-700: #163a6b;
+  --orange-500: #ff6b1a;
+  --orange-600: #e85a0c;
+  --steel-600: #5c6b7a;
+  --border: #d5dbe1;
+  --surface: #f4f6f8;
+  --white: #ffffff;
+  --success: #1e7f4f;
+  --warning: #b7791f;
+  --danger: #c0392b;
+
+  /* Typography */
+  --font-heading: "Big Shoulders Display", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* Layout & Geometry */
+  --radius: 4px;
+  --container: 1200px;
+  --section-y: 96px;
+
+  /* 8px Spacing Grid */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+
+  /* Focus Indicator */
+  --focus-ring: 2px solid var(--navy-900);
+  --focus-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-y: 64px;
+  }
+}
