@@ -34,7 +34,7 @@ try {
       Write-Host "Image:        $($p.image)" -ForegroundColor Cyan
     }
     Write-Host "--------------------------------------------------------" -ForegroundColor Gray
-    Write-Host "🛒 View Live Shop Catalog: http://localhost:5173/shop" -ForegroundColor Cyan
+    Write-Host "🛒 View Live Shop Catalog: https://bayline-supply-frontend.vercel.app/shop" -ForegroundColor Cyan
     Write-Host ""
   }
 } catch {

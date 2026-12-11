@@ -29,7 +29,7 @@ try {
       Write-Host "  • [$($item.sku)] $($item.name) - `$$($item.price) ($($item.category))" -ForegroundColor White
     }
     Write-Host "------------------------------------------------------------------" -ForegroundColor Gray
-    Write-Host "🛒 View Live Shop Catalog:  http://localhost:5173/shop" -ForegroundColor Cyan
+    Write-Host "🛒 View Live Shop Catalog:  https://bayline-supply-frontend.vercel.app/shop" -ForegroundColor Cyan
     Write-Host "🛠️ Open WP-Admin Generator: http://bayline-supply.local/wp-admin/edit.php?post_type=product&page=bayline-bulk-generator" -ForegroundColor Gray
     Write-Host ""
   }
